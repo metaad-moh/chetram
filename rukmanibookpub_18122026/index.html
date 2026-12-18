@@ -7,7 +7,16 @@
   <meta name="description" content="Rukmani Book Publication — review opportunity details and verify terms before applying.">
   <meta name="theme-color" content="#f1f5f9">
 
-  <!-- Meta Pixel: add your Pixel init script here if needed -->
+  <!-- Meta Pixel: PageView + Telegram button click tracking -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1109836745403802');
+    fbq('track','PageView');
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -364,7 +373,7 @@
 
     <!-- Bottom Action & Note -->
     <div class="card-bottom">
-      <a class="join-button" id="telegramButton" href="https://t.me/+dTZqfy8ky3tlMzBl" onclick="joinrukmanibook(event)" target="_blank" rel="noopener noreferrer">
+      <a class="join-button" id="telegramButton" href="https://t.me/+dTZqfy8ky3tlMzBl" target="_blank" rel="noopener noreferrer">
         JOIN TELEGRAM &amp; START WORK
       </a>
 
@@ -374,18 +383,28 @@
     </div>
   </main>
 
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1109836745403802&ev=PageView&noscript=1" alt="">
+  </noscript>
+
   <script>
+    // Track the CTA click only; this records a click, not a confirmed Telegram join.
     function joinrukmanibook(e) {
-      if (e) e.preventDefault();
-      var targetUrl = "https://t.me/+dTZqfy8ky3tlMzBl";
+      const targetUrl = this.href;
       if (typeof window.fbq === "function") {
-        window.fbq("trackCustom", "TelegramJoinClick", { button_name: "Join Telegram" });
+        window.fbq("trackCustom", "joinrukmanibook", { button_name: "Join Telegram" });
+      }
+      if (targetUrl && targetUrl !== "#") {
+        e.preventDefault();
         setTimeout(function () {
           window.location.href = targetUrl;
         }, 350);
-      } else {
-        window.location.href = targetUrl;
       }
+    }
+
+    const telegramButton = document.getElementById("telegramButton");
+    if (telegramButton) {
+      telegramButton.addEventListener("click", joinrukmanibook);
     }
   </script>
 </body>
