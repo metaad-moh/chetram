@@ -61,12 +61,14 @@
     }
     .logo {
       display: block;
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      object-position: center;
       margin: 0 auto 12px;
-      border-radius: 16px;
+      border-radius: 50%;
       background: #fff;
+      border: 2px solid #e9f8e9;
     }
     h2 {
       margin: 0 0 5px;
@@ -143,7 +145,7 @@
     @media (max-width: 350px) {
       body { padding: 12px 10px; }
       .card { padding: 17px 15px 15px; }
-      .logo { width: 82px; height: 82px; }
+      .logo { width: 60px; height: 60px; }
       h2 { font-size: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
